@@ -1,0 +1,49 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Seedlings by habitat",
+  "width": 460,
+  "height": 240,
+  "background": "#f3efe3",
+  "data": {
+    "values": [
+      {
+        "habitat": "Meadow",
+        "seedlings": 73
+      },
+      {
+        "habitat": "Cliff",
+        "seedlings": 38
+      },
+      {
+        "habitat": "Grove",
+        "seedlings": 65
+      }
+    ]
+  },
+  "mark": {
+    "type": "bar",
+    "color": "#a23521",
+    "opacity": 0.9
+  },
+  "encoding": {
+    "x": {
+      "field": "habitat",
+      "type": "nominal"
+    },
+    "y": {
+      "field": "seedlings",
+      "type": "quantitative"
+    }
+  },
+  "config": {
+    "axis": {
+      "labelFontSize": 13,
+      "labelColor": "#173b32",
+      "gridColor": "#cdc8b7",
+      "grid": true
+    },
+    "title": {
+      "fontSize": 22
+    }
+  }
+}

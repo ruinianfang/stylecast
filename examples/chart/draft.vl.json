@@ -1,0 +1,57 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Library visits",
+  "width": 365,
+  "height": 180,
+  "background": "#ffffff",
+  "data": {
+    "values": [
+      {
+        "day": "Mon",
+        "visits": 17
+      },
+      {
+        "day": "Tue",
+        "visits": 22
+      },
+      {
+        "day": "Wed",
+        "visits": 19
+      },
+      {
+        "day": "Thu",
+        "visits": 41
+      }
+    ]
+  },
+  "mark": {
+    "type": "bar",
+    "color": "#224bca",
+    "opacity": 1
+  },
+  "encoding": {
+    "x": {
+      "field": "day",
+      "type": "ordinal",
+      "sort": null
+    },
+    "y": {
+      "field": "visits",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      }
+    }
+  },
+  "config": {
+    "axis": {
+      "labelFontSize": 10,
+      "labelColor": "#172345",
+      "gridColor": "#e1e7f1",
+      "grid": false
+    },
+    "title": {
+      "fontSize": 15
+    }
+  }
+}

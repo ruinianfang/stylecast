@@ -1,0 +1,117 @@
+[
+  {
+    "id": "voice",
+    "file": "writing/draft.txt",
+    "task": "参考观星随笔的口吻，以接近档改写换书通知。用问题开头，面向读者写四段。保留活动名、时间、楼层、限额、入口登记、等量换书和未换出图书的处理办法。",
+    "review": "逐条确认时间和限额的对象，检查凭卡等量交换和剩余图书的去向。口吻应自然，不能借用观星场景。",
+    "strength": 80,
+    "features": {
+      "opening": 100,
+      "voice": 100,
+      "paragraphs": 100
+    },
+    "required": [
+      "社区旧书交换会",
+      "周六下午两点",
+      "河畔图书馆一层",
+      "三本",
+      "工作人员",
+      "入口",
+      "登记卡"
+    ],
+    "forbidden": [
+      "北斗",
+      "星图",
+      "星星"
+    ]
+  },
+  {
+    "id": "web",
+    "file": "ui/draft.html",
+    "task": "把植物图册的配色严格用于木工坊网页。标题字号取两页正中间的值，保留其他字号、字体、圆角、间距、文字、标签和行为。",
+    "review": "在桌面和手机宽度下检查文字对比度、布局、按钮和链接。",
+    "strength": 0,
+    "features": {
+      "heading_size": 50
+    },
+    "axes": {
+      "palette": 100
+    }
+  },
+  {
+    "id": "document",
+    "file": "document/draft.md",
+    "task": "只把音频交接文档的无序列表、数字后缀和已完成符号改成参考惯例。保留原有行、标题、编号与勾选状态。",
+    "review": "按原顺序渲染，检查相邻列表没有合并，技术标记和勾选状态正确。",
+    "strength": 0,
+    "features": {
+      "bullet": 100,
+      "delimiter": 100,
+      "checked_case": 100
+    }
+  },
+  {
+    "id": "slides",
+    "file": "slides/draft.slides.md",
+    "task": "使木工坊演示文稿的列表标记严格采用参考页的样式。原有分页、标题、正文和 Marp 设置均须保留。",
+    "review": "在幻灯片渲染器中查看三页的实际换行与列表层次。",
+    "strength": 0,
+    "features": {
+      "bullet": 100
+    }
+  },
+  {
+    "id": "code",
+    "file": "code/draft.py",
+    "task": "按参考 Python 文件的缩进和普通字符串引号格式整理收银函数。保留文档字符串、参数、返回值、注释和所有行为。不要运行样本代码。",
+    "review": "检查公开接口、错误路径和空白处理。只对自己已信任的代码运行项目测试。",
+    "strength": 55,
+    "features": {
+      "quote": 100,
+      "indent": 100
+    }
+  },
+  {
+    "id": "chart",
+    "file": "chart/draft.vl.json",
+    "task": "图表的画布颜色、坐标标签颜色与柱形颜色严格跟随参考网页。标题字号跟随参考图表。保留网格、图幅、数据、编码和比例尺。",
+    "review": "对照图表标签、单位、数据极值，以及多种颜色在背景上的辨识度。",
+    "strength": 0,
+    "features": {
+      "title_size": 100
+    },
+    "axes": {
+      "palette": 100
+    },
+    "palette": "ui/reference.html"
+  },
+  {
+    "id": "workflow",
+    "file": "workflow/draft.workflow.md",
+    "task": "只借用参考清单的无序标记和已完成符号，保持公开课录制流程、阶段和审批状态。禁止运行步骤。",
+    "review": "确认审核时点、责任和勾选状态没有变化，没有引入参考任务或执行权限。",
+    "strength": 0,
+    "features": {
+      "bullet": 100,
+      "checked_case": 100
+    }
+  },
+  {
+    "id": "docx",
+    "file": "office/draft.docx",
+    "task": "只把 Word 标题字号改成参考值，其余文字、样式、页边距、页脚和表格保持原样。交付可编辑的 Word 文件。",
+    "review": "在 Word 中检查页数、页脚、文字换行和表格内容。",
+    "strength": 0,
+    "features": {
+      "title_size": 100
+    }
+  },
+  {
+    "id": "pptx",
+    "file": "office/draft.pptx",
+    "task": "把目标幻灯片按参考演示文稿的严格档对齐标题、正文、横线和背景，保留原有页面、文字、备注、图表和数据。交付可编辑的 PPTX。",
+    "review": "逐页查看标题和横线的对齐、重叠、裁剪、可读性，核对图表数据和演讲者备注。",
+    "strength": 100,
+    "features": {}
+  }
+]

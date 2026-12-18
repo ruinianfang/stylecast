@@ -1,0 +1,4 @@
+interface:
+  display_name: "StyleCast"
+  short_description: "Transfer form and style with adjustable fidelity"
+  default_prompt: "Use $stylecast to restyle my draft from these references at strength 65 and check the result."

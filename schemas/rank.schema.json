@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StyleCast rank v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "stylecast/rank@1"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "selected": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "candidate": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "met": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "guard": {
+                "type": "object",
+                "properties": {
+                  "overlap": {
+                    "enum": [
+                      "unchecked",
+                      "review",
+                      "clear"
+                    ]
+                  },
+                  "compared": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "baseline_supplied": {
+                    "type": "boolean"
+                  },
+                  "matches": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "reference": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "contacts": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "windows": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "longest": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "short_exact": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "reference",
+                        "contacts",
+                        "windows",
+                        "longest",
+                        "short_exact"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "missing_required": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "found_forbidden": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "shared_new_numbers": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "passed": {
+                    "type": "boolean"
+                  },
+                  "missing_references": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "image_references_without_ocr": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "empty_text_references": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "numbers_equal": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "reference_file_match": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "overlap",
+                  "compared",
+                  "baseline_supplied",
+                  "matches",
+                  "missing_required",
+                  "found_forbidden",
+                  "shared_new_numbers",
+                  "passed",
+                  "missing_references",
+                  "image_references_without_ocr",
+                  "empty_text_references",
+                  "numbers_equal",
+                  "reference_file_match"
+                ],
+                "additionalProperties": false
+              },
+              "invariant_equal": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "changed_locked_features": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,62}$"
+                }
+              },
+              "adjust": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,62}$"
+                }
+              }
+            },
+            "required": [
+              "candidate",
+              "passed",
+              "score",
+              "met",
+              "total",
+              "guard",
+              "invariant_equal",
+              "changed_locked_features",
+              "adjust"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "candidate": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "passed": {
+                "const": false
+              },
+              "error": {
+                "const": "invalid_artifact"
+              }
+            },
+            "required": [
+              "candidate",
+              "passed",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 64
+    }
+  },
+  "required": [
+    "schema",
+    "passed",
+    "selected",
+    "candidates"
+  ],
+  "additionalProperties": false
+}

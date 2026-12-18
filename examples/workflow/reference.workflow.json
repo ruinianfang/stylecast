@@ -1,0 +1,16 @@
+{
+    "name": "Library index lint",
+    "on": "pull_request",
+    "jobs": {
+        "check-index": {
+            "runs-on": "ubuntu-latest",
+            "timeout-minutes": 8,
+            "steps": [
+                {
+                    "name": "Inspect catalog",
+                    "run": "echo index"
+                }
+            ]
+        }
+    }
+}

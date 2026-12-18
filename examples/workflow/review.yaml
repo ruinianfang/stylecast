@@ -1,0 +1,9 @@
+name: Proofread
+on: workflow_dispatch
+jobs:
+  read-copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mark a dry run
+        run: echo dry-run

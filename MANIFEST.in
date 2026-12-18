@@ -1,0 +1,9 @@
+include README.md README.en.md CONTRIBUTING.md LICENSE CHANGELOG.md SECURITY.md
+recursive-include evals *.md *.py *.json
+recursive-include docs *.md *.png *.json
+recursive-include demo *.html
+recursive-include examples *.md *.txt *.py *.srt *.ts *.svg *.html *.json *.yaml *.docx *.pptx
+recursive-include schemas *.json
+recursive-include tests *.py
+recursive-include tools *.py *.html
+recursive-include stylecast *.md *.txt *.yaml *.py

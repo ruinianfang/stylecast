@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>StyleCast · 可控风格迁移</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2036%2036%27%3E%3Crect%20width=%2736%27%20height=%2736%27%20rx=%2710%27%20fill=%27%23165741%27/%3E%3Cpath%20d=%27M25.5%2012.2A9.5%209.5%200%201%200%2025.5%2023.8%27%20stroke=%27white%27%20stroke-width=%273.6%27%20stroke-linecap=%27round%27%20fill=%27none%27/%3E%3Cpath%20d=%27M22.5%2015.2a5%205%200%201%200%200%205.6%27%20stroke=%27%23d2f581%27%20stroke-width=%273%27%20stroke-linecap=%27round%27%20fill=%27none%27/%3E%3C/svg%3E">
+<style>
+:root{--ink:#202824;--muted:#606b64;--line:#dcdfd9;--paper:#f8f9f6;--accent:#165741;--pale:#e5efe6;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid #aa572a;outline-offset:4px}
+button:hover{color:var(--accent)}
+[hidden]{display:none!important}
+.wrap{max-width:1248px;padding:0 46px;margin:auto}
+.header{height:75px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo,.actions,.live,.sync,.caption,.tabs,.modes,.metrics,.stepper,.controls,.bottom,.source,.readout,.heading,.titleline{display:flex;align-items:center}
+.logo{gap:10px;font:600 30px/1 Georgia,serif;letter-spacing:-1.7px}
+.logo svg{width:34px;height:34px}
+.version{color:var(--muted);letter-spacing:0;font:12px var(--mono);align-self:flex-end;padding-bottom:2px}
+.actions{gap:24px}
+.live,.sync{font-size:13px;color:var(--muted);gap:7px}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#2f7652}
+.save,.copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;font-size:13px;font-weight:600;border-radius:8px}
+.save{background:var(--ink);color:#fff}
+.save:hover{background:#2b5144;color:#fff}
+.save svg,.sync svg{width:16px;height:16px}
+.heading{justify-content:space-between;margin:34px 0 24px;gap:14px}
+h1{font-size:clamp(27px,3.3vw,42px);font-weight:650;line-height:1.28;margin:0 0 10px;letter-spacing:-1.3px}
+.intro{color:var(--muted);margin:0;font-size:15px}
+.em{color:var(--accent)}
+.tabs{gap:clamp(12px,3.4vw,48px);border-bottom:1px solid var(--line);margin-bottom:24px}
+.tab{padding:8px 2px 13px;color:var(--muted);font-weight:550;position:relative;flex-shrink:0;white-space:nowrap}
+.tab[aria-pressed=true]{color:var(--accent);font-weight:700}
+.tab[aria-pressed=true]:after{content:"";position:absolute;height:3px;bottom:-1px;left:0;right:0;background:var(--accent);border-radius:8px}
+.controls{justify-content:space-between;gap:34px;margin:0 0 23px;min-height:65px}
+.readout{align-items:baseline;gap:3px;min-width:135px;font-weight:550}
+.readout label{font-size:14px;margin-right:8px}
+.readout output{font:500 36px/1 var(--mono);letter-spacing:-2px;color:var(--accent)}
+.readout span{font:12px var(--mono);color:var(--muted)}
+.range{flex:1;min-width:210px;max-width:880px}
+input[type=range]{--fraction:55%;appearance:none;display:block;width:100%;height:20px;background:transparent;margin:0;cursor:pointer;accent-color:var(--accent)}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--accent) var(--fraction),#d9e0db var(--fraction))}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:white;width:19px;height:19px;border-radius:50%;border:5px solid var(--accent);margin-top:-7px;box-shadow:0 1px 4px #1d442d33}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:#d9e0db}
+input[type=range]::-moz-range-progress{height:5px;background:var(--accent)}
+.stepper{justify-content:space-between;line-height:1.45;margin-top:1px;position:relative;height:26px}
+@media(min-width:761px){.step:nth-child(2),.step:nth-child(3),.step:nth-child(4){position:absolute;transform:translateX(-50%)}.step:nth-child(2){left:calc(20% + 5px)}.step:nth-child(3){left:55%}.step:nth-child(4){left:calc(80% - 5px)}}
+@media(min-width:761px){.stepper.discrete .step:nth-child(2){left:calc(25% + 5px)}.stepper.discrete .step:nth-child(3){left:50%}.stepper.discrete .step:nth-child(4){left:calc(75% - 5px)}}
+.step{font-size:12px;color:var(--muted);padding:4px 0;white-space:nowrap}
+.step[aria-pressed=true]{font-weight:650;color:var(--accent)}
+.modes{padding:4px;border-radius:10px;background:#e9ede8;flex-shrink:0}
+.mode{font-weight:550;color:var(--muted);font-size:13px;min-width:86px;padding:7px 12px;border-radius:7px;white-space:nowrap}
+.mode[aria-pressed=true]{color:var(--accent);background:#fff;box-shadow:0 1px 5px #17322514}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;min-width:0}
+.caption{height:40px;justify-content:space-between;font-size:14px;gap:9px}
+.titleline{gap:10px}
+.caption strong{font-weight:650}
+.tiny,.file{font:12px var(--mono);color:var(--muted)}
+.num{font:12px var(--mono);color:var(--accent)}
+.peek{font-size:13px;border-bottom:1px solid #b6beb7;color:var(--accent)}
+.box{border-radius:15px;overflow:hidden;background:white;border:1px solid var(--line);min-height:350px;height:calc(100% - 40px);position:relative}
+iframe{display:block;border:0;width:100%;min-height:100%;pointer-events:none;background:#fff}
+.content{padding:28px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;tab-size:4}
+.raw{font:14px/1.8 var(--mono);white-space:pre;overflow:auto;letter-spacing:-.3px}
+.paper{font:17px/1.9 Georgia,"Songti SC","SimSun",serif;padding:32px;white-space:pre-wrap}
+.plot{display:grid;place-items:center;min-height:348px;padding:14px}
+.plot svg{max-width:100%;height:auto}
+.verified{display:flex;gap:22px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);padding:16px 0;border-bottom:1px solid var(--line)}
+.sync{color:var(--accent);font-weight:600}
+.stats{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.stats b{font:600 13px var(--mono);color:var(--ink)}
+.metrics{justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0}
+.measure{display:flex;flex-direction:column;gap:4px;min-width:88px}
+.key{font-size:12px;color:var(--muted)}
+.val{font:600 14px/1.5 var(--mono);display:flex;align-items:center;gap:6px}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #1920191a}
+.note{margin:0 0 14px;color:var(--muted);font-size:13px}
+.bottom{background:#1f2a24;border-radius:12px;color:#eff6e9;justify-content:space-between;padding:14px 16px 14px 20px;gap:20px}
+.source{font:13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+.source:before{content:"$ ";color:#abd697}
+.copy{background:#394b40;flex-shrink:0;color:white;min-height:34px}
+.copy:hover{background:#476452;color:#fff}
+.tail{margin:20px 0 40px;color:var(--muted);font-size:12px;line-height:1.8}
+details{margin:12px 0}
+summary{cursor:pointer;color:var(--accent);display:list-item;width:fit-content}
+@media(min-width:920px){.tab:hover{color:var(--ink)}}
+@media(max-width:940px){.wrap{padding:0 26px}.controls{gap:15px}.grid{gap:14px}.raw{font-size:13px}.paper{padding:22px}.version{display:none}}
+@media(max-width:760px){.wrap{padding:0 18px}.header{height:63px}.logo{font-size:25px;gap:7px}.logo svg{width:29px;height:29px}.heading{margin:25px 0 15px}.intro{font-size:14px}.live{display:none}.tabs{gap:18px;overflow:auto;scrollbar-width:none;margin-bottom:18px}.tab{font-size:14px}.controls{flex-wrap:wrap;gap:10px 6px;margin-bottom:8px}.readout{min-width:0;gap:1px}.readout label{margin-right:6px}.readout output{font-size:30px}.range{order:3;max-width:none;flex-basis:100%}.modes{margin-left:auto}.mode{min-width:60px;padding:6px 9px;font-size:12px}.grid{grid-template-columns:1fr;gap:14px}.panel-right{order:-1}.box{min-height:0;height:auto}.plot{min-height:240px}.verified,.bottom{align-items:flex-start;flex-direction:column;gap:9px}.stats{gap:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr)}.measure{min-width:0}.val{font-size:13px}.source{font-size:12px}.save{min-height:34px;padding:0 11px}.bottom{padding:16px}.copy{align-self:flex-end}.raw{white-space:pre-wrap}.paper{font-size:16px}.caption{height:35px}.step{font-size:11px}}
+@media(max-width:495px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0 10px}.tab{padding:7px 0}.tab[aria-pressed=true]:after{height:2px;bottom:0}.controls{gap:8px 4px}.readout label{font-size:13px}.readout span{font-size:11px}.mode{padding:6px 8px}.readout output{font-size:28px}.step{font-size:11px}.raw{letter-spacing:-.45px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header">
+  <div class="logo"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#165741"/><path d="M25.5 12.2A9.5 9.5 0 1 0 25.5 23.8" stroke="#f4f4d9" stroke-width="3.6" stroke-linecap="round"/><path d="M22.5 15.2a5 5 0 1 0 0 5.6" stroke="#d2f581" stroke-width="3" stroke-linecap="round"/></svg>StyleCast<span class="version">v__VERSION__</span></div>
+  <div class="actions"><span class="live">本地演示 · 无需联网</span><button class="save" id="download"><svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>下载成品</button></div>
+</header>
+<main>
+  <section class="heading">
+    <div><h1>同一份内容，<span class="em">换一种风格</span></h1>
+    <p id="intro" class="intro"></p></div>
+  </section>
+  <nav class="tabs" id="tabs" aria-label="选择领域"></nav>
+  <section class="controls" aria-label="模仿参数">
+    <div class="readout"><label for="strength">模仿强度</label><output for="strength" id="level">55</output><span>/100</span></div>
+    <div class="range">
+      <input type="range" id="strength" value="55" min="0" max="100" step="1">
+      <div id="steps" class="stepper"></div>
+    </div>
+    <div class="modes" id="modes" aria-label="迁移模式"></div>
+  </section>
+  <div class="grid">
+    <figure class="panel-left">
+      <figcaption class="caption"><div class="titleline"><span class="num">01</span><strong>参考样本</strong></div><span class="file" id="sourceName"></span></figcaption>
+      <div id="reference" class="box"></div>
+    </figure>
+    <figure class="panel-right">
+      <figcaption class="caption"><div class="titleline"><span class="num">02</span><strong id="stateLabel">迁移结果</strong></div><button class="peek" id="peek" aria-pressed="false">对照原稿</button></figcaption>
+      <div id="preview" class="box"></div>
+    </figure>
+  </div>
+  <div class="verified" aria-live="polite">
+    <div class="sync"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6 10 3 3 5-6"/></svg><span id="guard"></span></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <section class="metrics" id="metrics" aria-label="结果的实测特征"></section>
+  <p class="note" id="hint"></p>
+  <div class="bottom"><code id="command" class="source"></code><button id="copy" class="copy">复制命令</button></div>
+  <footer class="tail">
+    <details><summary>这些结果怎样生成？</summary>
+    <p>页面内置 StyleCast 在七类样本上运行的 808 次迁移结果，写作区还收录四份 Agent 改写。滑块读取对应的本地成品和报告。命中数是满足目标容差的规则数量，风格分是各维度达标程度的平均值。自动迁移按各档计划独立评分，不能跨强度比较分数。Agent 改写模式使用同一份严格计划评分，可直接对比原稿与四份改写。</p>
+    <p>复用检查比较目标原稿、成品和参考样本里的连续文字，无法判断意思是否雷同。图表用内置绘图程序展示 Vega-Lite 数据与样式，下载得到可编辑的 JSON。文档、幻灯片和工作流展示 Markdown 源稿，原生 Word 和 PowerPoint 示例在仓库的 examples/office 目录。</p>
+    </details>
+    <span>StyleCast · Python 3.10+ · MIT</span>
+  </footer>
+</main>
+</div>
+<script id="bundle" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const cases=JSON.parse($("bundle").textContent);
+const copy={
+  ui:["网页 UI","把植物图册的风格用到木工坊招募页。拖动滑块，观察颜色、字形和间距怎样变化。","试试“只学配色”，字号、字体和布局会保留原样。示例中的预约按钮仅用于预览。"],
+  writing:["写作口吻","把观星随笔的语气用到社区换书通知。自动模式保留每一句话，Agent 模式会改写表达。","自动模式只调整分段。选择“Agent 改写”可以比较同一则通知的四份改稿。"],
+  chart:["图表","让图书馆访问量借用育苗统计图的配色、网格和字号，保留访问量的四条记录。","这里展示柱状图示意，下载文件保留完整 Vega-Lite 规范、字段映射和原始数据。"],
+  code:["Python","把苗圃代码的书写规范迁移到收银函数，检查字符串值、语法树和注释。","强度 15 开始采用引号惯例，35 开始采用缩进。函数行为仍由目标代码决定。"],
+  document:["文档","将果园手册的排版惯例用到音频交接说明。观察无序列表、序号和勾选符号。","示例展示 Markdown 源稿。目录组织与文字精简交给 Agent，Word 原生样本见 examples/office。"],
+  slides:["幻灯片","参考绿荫调查的演示结构整理木工坊开放日的 Markdown 幻灯片。","这里展示可编辑的幻灯片源稿。分页、标题和内容保持不变，原生 PPTX 示例支持文字和版面迁移。"],
+  workflow:["工作流","借用种子库的清单规范整理公开课录制任务。勾选状态和任务顺序始终来自自己的清单。","清单只迁移格式。阶段组织、验收步骤和实际权限需要根据任务独立判断。"]
+};
+const labels={accent:"强调色",page_bg:"页面背景",font:"字体",heading_size:"标题字号",gap:"间距",radius:"圆角",voice:"称谓",opening:"开场方式",sentence_units:"句长中位数",sentences_per_paragraph:"每段句数中位数",paragraphs:"段落数",mark_color:"柱形填色",axis_size:"坐标字号",title_size:"标题字号",grid:"网格线",view_width:"图宽",view_height:"图高",quote:"字符串引号",indent:"缩进",function_case:"函数命名",line_width:"行宽 P90",bullet:"列表符号",delimiter:"序号后缀",checked_case:"已完成标记",heading_depth:"最深标题",slides:"页数",title_level:"标题层级",bullets_per_slide:"每页条数中位数",steps:"任务数",stages:"标题数"};
+const words={impersonal:"客观陈述",reader:"面向读者",question:"提问",statement:"陈述",yes:"开",no:"关",spaces_2:"2 空格",spaces_4:"4 空格",single:"单引号",double:"双引号"};
+const format=(k,v)=>(words[v]||v)+(["heading_size","body_size","gap","radius","axis_size","title_size","view_width","view_height"].includes(k)?" px":"");
+const presets=[[0,"原稿"],[20,"神韵"],[55,"均衡"],[80,"接近"],[100,"严格"]];
+let key="ui", level=55, mode="full", peeking=false, activeFile="";
+const button=(parent,css,name,handler)=>{
+  const b=document.createElement("button");
+  b.className=css;b.textContent=name;b.addEventListener("click",handler);parent.append(b);return b;
+};
+const pressed=(el,state)=>el.setAttribute("aria-pressed",String(state));
+Object.entries(copy).forEach(([k,[name]])=>{
+  const el=button($("tabs"),"tab",name,()=>select(k));el.dataset.key=k;
+});
+presets.forEach(([n,name])=>{
+  const b=button($("steps"),"step",name+" "+n,()=>setLevel(n));b.dataset.number=n;
+});
+function select(k){
+  key=k;mode="full";peeking=false;
+  $("intro").textContent=copy[k][1];
+  for(const b of $("tabs").children)pressed(b,b.dataset.key===k);
+  const options=k==="ui"?[["full","全部样式"],["palette","只学配色"]]:
+                k==="writing"?[["full","自动分段"],["agent","Agent 改写"]]:[];
+  $("modes").replaceChildren();$("modes").hidden=!options.length;
+  for(const [opt,name] of options){
+    const b=button($("modes"),"mode",name,()=>{
+      mode=opt;peeking=false;
+      if(mode==="agent")level=80;
+      render();
+    });
+    b.dataset.mode=opt;
+  }
+  $("sourceName").textContent=cases[k].file.split("/")[1].replace("draft","reference");
+  display($("reference"),cases[k].ref,"参考样本");
+  render();
+}
+function setLevel(n){
+  level=n;peeking=false;
+  render();
+}
+function display(box,raw,title){
+  box.replaceChildren();
+  if(key==="ui"){
+    const frame=document.createElement("iframe");
+    frame.setAttribute("sandbox","allow-same-origin");
+    frame.setAttribute("tabindex","-1");
+    frame.title=title;
+    frame.onload=()=>fit(frame);
+    box.append(frame);frame.srcdoc=raw;return;
+  }
+  if(key==="chart"){plot(box,JSON.parse(raw));return}
+  const pre=document.createElement("pre");
+  pre.className="content "+(key==="writing"?"paper":"raw");
+  pre.textContent=raw.trimEnd();box.append(pre);
+}
+function fit(frame){
+  const doc=frame.contentDocument;
+  if(!doc||!doc.body||!frame.isConnected)return;
+  frame.style.height="1px";
+  frame.style.height=Math.ceil(doc.body.getBoundingClientRect().height+1)+"px";
+}
+window.addEventListener("resize",()=>document.querySelectorAll("iframe").forEach(fit));
+function plot(box,c){
+  const plot=document.createElement("div");plot.className="plot";
+  const w=c.width,h=c.height,axis=c.config.axis;
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  const el=(tag,attrs,text)=>{
+    const node=document.createElementNS(svg.namespaceURI,tag);
+    for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));
+    if(text!==undefined)node.textContent=text;
+    svg.append(node);
+  };
+  const values=c.data.values, x=c.encoding.x.field, y=c.encoding.y.field;
+  const max=Math.ceil(Math.max(...values.map(r=>r[y]))/20)*20;
+  svg.setAttribute("viewBox","0 0 "+(w+60)+" "+(h+94));svg.setAttribute("width",w+60);
+  svg.setAttribute("role","img");svg.setAttribute("aria-label",c.title+" "+values.map(r=>r[x]+" "+r[y]).join(", "));
+  plot.style.background=c.background;
+  const textStyle={fill:axis.labelColor,"font-size":axis.labelFontSize,"text-anchor":"middle"};
+  el("text",{...textStyle,x:w/2+30,y:29,"font-size":c.config.title.fontSize,"font-weight":650},c.title);
+  for(let n=0;n<=4;n++){
+    const pos=56+h*(1-n/4);
+    if(axis.grid||n===0)el("line",{x1:45,y1:pos,x2:w+45,y2:pos,stroke:axis.gridColor});
+    el("text",{...textStyle,x:22,y:pos+4},max*n/4);
+  }
+  const step=w/values.length;
+  values.forEach((row,i)=>{
+    const center=45+step*(i+.5), barH=h*row[y]/max;
+    el("rect",{x:center-.315*step,y:56+h-barH,width:.63*step,height:barH,fill:c.mark.color,opacity:c.mark.opacity});
+    el("text",{...textStyle,x:center,y:h+78},row[x]);
+    el("text",{...textStyle,x:center,y:h+50-barH,"font-weight":650},row[y]);
+  });
+  plot.append(svg);box.append(plot);
+}
+function metric(name,value){
+  const cell=document.createElement("div");cell.className="measure";
+  const k=document.createElement("span");k.className="key";k.textContent=labels[name];
+  const v=document.createElement("span");v.className="val";v.textContent=format(name,value);
+  if(String(value).startsWith("#")){
+    const swatch=document.createElement("i");swatch.className="swatch";swatch.style.background=value;v.prepend(swatch);
+  }
+  cell.append(k,v);$("metrics").append(cell);
+}
+function render(){
+  const c=cases[key], n=peeking?0:level, agent=mode==="agent";
+  const s=c[mode][n];
+  const [file,met,total,score,review,observed]=s;
+  const isOriginal=peeking||level===0;
+  const index=presets.findIndex(([value])=>value===level);
+  $("steps").classList.toggle("discrete",agent);
+  $("strength").max=agent?4:100;
+  $("strength").value=agent?index:level;$("level").textContent=level;
+  $("strength").setAttribute("aria-valuetext",level+" / 100");
+  $("strength").style.setProperty("--fraction",(agent?index*25:level)+"%");
+  for(const b of $("steps").children)pressed(b,Number(b.dataset.number)===level);
+  for(const b of $("modes").children)pressed(b,b.dataset.mode===mode);
+  $("peek").textContent=peeking?"返回结果":"对照原稿";
+  $("peek").hidden=level===0;pressed($("peek"),peeking);
+  $("stateLabel").textContent=isOriginal?"目标原稿":agent?"Agent 改写 · "+n:"迁移结果";
+  activeFile=isOriginal?c.original:c.files[file];
+  if(key==="chart")activeFile=JSON.stringify(JSON.parse(activeFile),null,2)+"\n";
+  display($("preview"),activeFile,$("stateLabel").textContent);
+  $("metrics").replaceChildren();c.keys.forEach((k,i)=>metric(k,observed[i]));
+  $("guard").textContent=isOriginal?"正在查看目标原稿":agent?"已核对活动事实 · 未检出连续原文复用":"通过内容保持检查 · 未检出连续原文复用";
+  $("stats").replaceChildren();
+  for(const [name,value] of [[agent?"严格档命中":"规则命中",met+" / "+total],[agent?"严格档得分":"风格分",score===null?"—":score],[agent?"差异":"待调整",review.length]]){
+    const span=document.createElement("span"),b=document.createElement("b");
+    b.textContent=value;span.append(name+" ",b);$("stats").append(span);
+  }
+  $("hint").textContent=agent?"拖动滑块查看原稿和四份独立改写。都用同一份严格计划比较，分数反映可测风格的接近程度。下方命令可复核这组样本。":copy[key][2];
+  const target="examples/"+c.file, ref=target.replace("draft","reference");
+  const options=mode==="palette"?"-s 0 -a palette="+n:"-s "+n;
+  const out="out/"+key+(mode==="palette"?"-palette":"")+"-"+n+"."+c.file.split(".").slice(1).join(".");
+  $("command").textContent=agent?"python examples/run.py --case writing":"python -m stylecast transfer "+target+" -r "+ref+" "+options+" -o "+out;
+  $("download").lastChild.nodeValue=isOriginal?"下载原稿":"下载成品";
+  $("copy").textContent="复制命令";
+}
+$("strength").addEventListener("input",event=>{const n=Number(event.target.value);setLevel(mode==="agent"?presets[n][0]:n)});
+$("peek").addEventListener("click",()=>{peeking=!peeking;render()});
+$("download").addEventListener("click",()=>{
+  const blob=new Blob([activeFile],{type:"application/octet-stream"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=key+(mode==="full"?"":"-"+mode)+"-"+(peeking?0:level)+"."+cases[key].file.split(".").slice(1).join(".");
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+});
+$("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("command").textContent);$("copy").textContent="已复制"}
+  catch{const r=document.createRange();r.selectNodeContents($("command"));getSelection().removeAllRanges();getSelection().addRange(r);$("copy").textContent="请手动复制"}
+});
+select("ui");
+</script>
+</body>
+</html>

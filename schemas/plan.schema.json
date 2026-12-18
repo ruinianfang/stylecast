@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StyleCast plan v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "stylecast/plan@1"
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,62}$"
+    },
+    "format": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,62}$"
+    },
+    "reference_sha256": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "target_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "strength": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "axes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,62}$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "features": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,62}$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "rules": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,62}$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "axis": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,62}$"
+              },
+              "goal": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "base": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "auto": {
+                "const": false
+              },
+              "tolerance": {
+                "const": 0
+              },
+              "action": {
+                "const": "keep"
+              },
+              "level": {
+                "const": 0
+              }
+            },
+            "required": [
+              "axis",
+              "goal",
+              "base",
+              "auto",
+              "tolerance",
+              "action",
+              "level"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "axis": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,62}$"
+              },
+              "goal": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "base": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              },
+              "auto": {
+                "type": "boolean"
+              },
+              "tolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "seen": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32
+              },
+              "pool": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32
+              },
+              "agreement": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "action": {
+                "enum": [
+                  "adapt",
+                  "match"
+                ]
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "axis",
+              "goal",
+              "base",
+              "auto",
+              "tolerance",
+              "reference",
+              "seen",
+              "pool",
+              "agreement",
+              "action",
+              "level"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "inactive": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,62}$"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "domain",
+    "format",
+    "reference_sha256",
+    "target_sha256",
+    "strength",
+    "axes",
+    "rules",
+    "inactive"
+  ],
+  "additionalProperties": false
+}

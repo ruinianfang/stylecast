@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stillwater Herbarium</title>
+<style>
+:root {
+  --bg: #f3efe3;
+  --surface: #fffdf6;
+  --accent: #a23521;
+  --ink: #173b32;
+  --muted: #5a6655;
+  --border: #c7c9b4;
+  --radius: 3px;
+  --gap: 28px;
+  --padding: 32px;
+}
+* { box-sizing: border-box }
+body { margin: 0; padding: 32px 24px; background: var(--bg); color: var(--ink); font-family: Georgia; font-size: 18px; line-height: 1.6 }
+main { max-width: 720px; margin: auto; display: grid; gap: var(--gap) }
+section { padding: var(--padding); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface) }
+h1 { margin: 0; font-size: 48px; line-height: 1.1; font-weight: 400; letter-spacing: -.025em }
+p { margin: 0 }
+footer { display: flex; justify-content: space-between; align-items: center }
+small { color: var(--muted); font: bold 11px Arial, sans-serif; letter-spacing: .09em }
+button { border: none; background: var(--accent); color: #fffdf6; padding: 12px 20px; border-radius: var(--radius); font: 600 14px Arial, sans-serif }
+</style>
+<main>
+  <small>STILLWATER HERBARIUM</small>
+  <h1>Meadow grasses</h1>
+  <section>
+    <p>Four specimens from a limestone ridge, collected above the river after the first summer rain.</p>
+  </section>
+  <footer><small>PLATE 07</small><button type="button">Open the folio</button></footer>
+</main>
+</html>

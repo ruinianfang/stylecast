@@ -1,0 +1,15 @@
+{
+  "name": "Workshop print",
+  "on": "workflow_dispatch",
+  "jobs": {
+    "print_card": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "name": "Print job label",
+          "run": "echo workshop"
+        }
+      ]
+    }
+  }
+}
